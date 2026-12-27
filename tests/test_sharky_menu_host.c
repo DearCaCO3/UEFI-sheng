@@ -74,12 +74,11 @@ TestRenderResolution (uint32_t Width, uint32_t Height, uint32_t ExtraStride)
   }
   assert (NonCanvasCount > 1000u);
 
-  /* Verify corners are solid matte obsidian canvas (#0B0D12) */
-  uint32_t ExpectedCanvasBgr = SharkyPackHex (SharkyPixelBgrx, SHARKY_COL_CANVAS);
-  assert (BufBgr[0] == ExpectedCanvasBgr);
-  assert (BufBgr[Width - 1u] == ExpectedCanvasBgr);
-  assert (BufBgr[(size_t)(Height - 1u) * Stride] == ExpectedCanvasBgr);
-  assert (BufBgr[(size_t)(Height - 1u) * Stride + (Width - 1u)] == ExpectedCanvasBgr);
+  /* Verify all four corners are pure Aurora Glass backdrop (no card or text bleed) */
+  assert (BufBgr[0] == SharkyBackdropPx (&FbBgr, 0, 0));
+  assert (BufBgr[Width - 1u] == SharkyBackdropPx (&FbBgr, (int32_t)Width - 1, 0));
+  assert (BufBgr[(size_t)(Height - 1u) * Stride] == SharkyBackdropPx (&FbBgr, 0, (int32_t)Height - 1));
+  assert (BufBgr[(size_t)(Height - 1u) * Stride + (Width - 1u)] == SharkyBackdropPx (&FbBgr, (int32_t)Width - 1, (int32_t)Height - 1));
 
   /* Verify dirty-rect card update (sel 0 -> sel 1, hairline off) matches full re-render bit-for-bit! */
   SharkyMenuRenderCards (&FbBgr, &LayoutBgr, 1u, 0u);

@@ -264,7 +264,7 @@ def main():
     sub = make_text_mask("Subtitle", "小米平板 6S Pro  ·  12 GB 内存  ·  512 GB 存储  ·  SM8550",
                          f_sub, (CX, 356), "mm")
     card_subs = []
-    for i, s in enumerate(["ARM64 桌面系统  ·  229 GB NTFS", "小米澎湃OS  ·  Android 16",
+    for i, s in enumerate(["ARM64 桌面系统  ·  229 GB NTFS", "小米澎湃OS 4  ·  Android 17",
                            "引导模式  ·  Fastboot"]):
         card_subs.append(make_text_mask("CardSub%d" % i, s, f_cardsub, (732, 560 + i * 232 + 139), "lm"))
     pill = make_text_mask("PillText", "请选择要进入的系统", f_pill, (CX, 1308), "mm")

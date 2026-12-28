@@ -1727,7 +1727,7 @@ ShengTryBootFromAllFs (VOID)
     if (Cfg.AndroidLabel[0] != '\0') {
       SharkyCopyLabel (It->Label, sizeof (It->Label), Cfg.AndroidLabel);
     } else if (!SharkyFormatAndroidOsVersion (AndroidOsVer, It->Label, sizeof (It->Label))) {
-      SharkyCopyLabel (It->Label, sizeof (It->Label), "HyperOS");
+      SharkyCopyLabel (It->Label, sizeof (It->Label), "HyperOS 4");
     }
   }
 
@@ -1826,5 +1826,4 @@ ShengTryBootFromAllFs (VOID)
   }
   if (Handles != NULL) { FreePool (Handles); }
 }
-
 

@@ -1355,6 +1355,7 @@ ShengShowDynamicBootMenu (
   }
 
   UINT32  Selected = DefaultIndex;
+  gSharkyMenuDefaultIndex = (DefaultIndex < ItemCount) ? DefaultIndex : 0U;
   BOOLEAN Countdown = (TimeoutSec > 0U);
   UINT32  ElapsedSlices = 0U;
   UINT32  TotalSlices = TimeoutSec * 20U; /* 50ms per slice */

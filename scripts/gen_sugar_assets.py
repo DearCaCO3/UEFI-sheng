@@ -25,6 +25,7 @@ DESIGN_W, DESIGN_H = 3048, 2032
 
 CN_FONT = r"C:\Windows\Fonts\NotoSansSC-VF.ttf"
 SEGOE_BOLD = r"C:\Windows\Fonts\segoeuib.ttf"
+HYPER_FONT = r"D:\DeepSeek工作区\_tmp_mi\whalegirl\MiSans-Bold.ttf"
 
 
 # --------------------------------------------------------------------------
@@ -158,13 +159,37 @@ def make_win_icon():
 
 
 def make_h_icon():
+    """HyperOS wordmark tile: blue rounded square + white MiSans Bold "HyperOS"."""
     S = 4
     n = 118 * S
+    r = 28 * S
+    grad = Image.new("RGB", (n, n), (0, 0, 0))
+    gd = ImageDraw.Draw(grad)
+    c1, c2 = (92, 150, 255), (60, 104, 242)
+    for y in range(n):
+        gd.line([(0, y), (n, y)], fill=lerp(c1, c2, y / (n - 1)))
+    msk = Image.new("L", (n, n), 0)
+    ImageDraw.Draw(msk).rounded_rectangle((0, 0, n - 1, n - 1), radius=r, fill=255)
     im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    im.paste(grad, (0, 0), msk)
+    txt = "HyperOS"
+    target = int(n * 0.80)
+    fs = int(n * 0.18)
+    f = ImageFont.truetype(HYPER_FONT, fs)
+    bb = f.getbbox(txt)
+    while bb[2] - bb[0] < target:
+        fs += 1
+        f = ImageFont.truetype(HYPER_FONT, fs)
+        bb = f.getbbox(txt)
+    while bb[2] - bb[0] > target:
+        fs -= 1
+        f = ImageFont.truetype(HYPER_FONT, fs)
+        bb = f.getbbox(txt)
+    inkw, inkh = bb[2] - bb[0], bb[3] - bb[1]
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, n - 1, n - 1), radius=28 * S, fill=(84, 150, 255, 255))
-    f = ImageFont.truetype(SEGOE_BOLD, int(n * 0.62))
-    d.text((n / 2, n / 2), "H", font=f, fill=(255, 255, 255, 255), anchor="mm")
+    d.text(((n - inkw) / 2 - bb[0], (n - inkh) / 2 - bb[1]), txt, font=f,
+           fill=(255, 255, 255, 255))
+    print("hyperos icon font size", fs, "ink", inkw, inkh)
     return im.resize((118, 118), Image.LANCZOS)
 
 
@@ -262,7 +287,7 @@ def main():
     # ---------------- images ----------------
     icons = [make_win_icon(), make_h_icon(), make_bolt_icon()]
     check = make_check()
-    av = make_avatar(os.path.join(work, "avatar_try2.png"))
+    av = make_avatar(os.path.join(work, "avatar_src.png"))
     d20 = make_diamond(20, 255)
     d10 = make_diamond(10, 160)
     imgs = {
